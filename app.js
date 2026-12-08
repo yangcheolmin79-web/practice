@@ -223,6 +223,7 @@ function countUp() {
       if (t < 1) requestAnimationFrame(step);
     };
     requestAnimationFrame(step);
+    setTimeout(() => { el.textContent = to; }, 900);   // 화면이 가려져 애니메이션이 멈춰도 최종 숫자는 꼭 보이게
   });
 }
 
