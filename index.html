@@ -3,176 +3,48 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>KIA 영광제일대리점</title>
-  <link rel="stylesheet" href="style.css?v=5">
+  <title>영광제일 업무 프로그램 시연</title>
+  <link rel="stylesheet" href="app.css?v=1">
 </head>
 <body>
 
-  <!-- 상단 메뉴 -->
-  <header class="header">
-    <div class="container header-inner">
-      <a href="#" class="logo">KIA <span>영광제일대리점</span></a>
-      <a href="login.html" class="mobile-login">🔒 로그인</a>
-      <button class="menu-btn" aria-label="메뉴 열기">☰</button>
-      <nav class="nav">
-        <a href="login.html" class="nav-login">🔒 로그인</a>
-        <a href="#about">대리점 소개</a>
-        <a href="#cars">추천 차량</a>
-        <a href="#service">서비스</a>
-        <a href="#contact">찾아오시는 길</a>
-      </nav>
+  <!-- 왼쪽 메뉴 -->
+  <aside class="sidebar">
+    <div class="brand">
+      <span class="brand-kia">KIA</span>
+      <span class="brand-name">영광제일<br><small>업무 프로그램 시연</small></span>
     </div>
-  </header>
 
-  <!-- 메인 배너 -->
-  <section class="hero">
-    <div class="container">
-      <p class="hero-sub">수원 고객과 함께하는</p>
-      <h1>믿을 수 있는 기아차 상담,<br><span class="typing" data-words="영광제일대리점|친절한 상담|빠른 출고|책임 사후 관리">영광제일대리점</span><span class="cursor">|</span></h1>
-      <p class="hero-desc">신차 상담부터 출고, 사후 관리까지 한 곳에서 친절하게 도와드립니다.</p>
-      <a href="tel:031-233-1122" class="btn">📞 상담 문의하기</a>
-      <a href="#contact" class="btn btn-line">📍 오시는 길 · 지도</a>
+    <nav class="menu" aria-label="프로그램 메뉴">
+      <!-- 메뉴는 app.js 의 programs 목록으로 자동으로 만들어짐 -->
+    </nav>
+
+    <div class="sidebar-bottom">
+      <a href="dealer.html">🏢 대리점 소개 페이지</a>
+      <a href="login.html">🔒 관리자 로그인</a>
     </div>
-  </section>
+  </aside>
 
-  <!-- 대리점 소개 -->
-  <section id="about" class="section">
-    <div class="container">
-      <h2 class="section-title">대리점 소개</h2>
-      <div class="about-grid reveal">
-        <div class="about-card">
-          <div class="icon">🤝</div>
-          <h3>친절한 상담</h3>
-          <p>고객님 생활과 예산에 꼭 맞는 차를 함께 찾아드립니다.</p>
-        </div>
-        <div class="about-card">
-          <div class="icon">🚗</div>
-          <h3>빠른 출고</h3>
-          <p>계약부터 출고까지 진행 상황을 꼼꼼하게 안내해 드립니다.</p>
-        </div>
-        <div class="about-card">
-          <div class="icon">🛠️</div>
-          <h3>책임 사후 관리</h3>
-          <p>출고 후에도 정비·보험·소모품 안내까지 챙겨드립니다.</p>
-        </div>
+  <!-- 오른쪽 본문 -->
+  <div class="main">
+    <header class="topbar">
+      <button class="menu-toggle" aria-label="메뉴 열기">☰</button>
+      <h1 class="page-title">대시보드</h1>
+      <div class="topbar-right">
+        <span class="today"></span>
+        <span class="demo-badge">시연용 · 예시 데이터</span>
       </div>
-    </div>
-  </section>
+    </header>
 
-  <!-- 추천 차량 -->
-  <section id="cars" class="section section-gray">
-    <div class="container">
-      <h2 class="section-title">추천 차량</h2>
-      <div class="filter">
-        <button class="filter-btn active" data-type="all">전체</button>
-        <button class="filter-btn" data-type="suv">SUV</button>
-        <button class="filter-btn" data-type="rv">RV</button>
-        <button class="filter-btn" data-type="ev">전기차</button>
-      </div>
-      <div class="car-grid reveal">
-        <div class="car-card" data-type="suv" tabindex="0" role="button">
-          <div class="car-img">사진 자리</div>
-          <h3>쏘렌토</h3>
-          <p>가족을 위한 넉넉한 중형 SUV</p>
-        </div>
-        <div class="car-card" data-type="suv" tabindex="0" role="button">
-          <div class="car-img">사진 자리</div>
-          <h3>스포티지</h3>
-          <p>도심과 여행 모두 OK, 인기 SUV</p>
-        </div>
-        <div class="car-card" data-type="rv" tabindex="0" role="button">
-          <div class="car-img">사진 자리</div>
-          <h3>카니발</h3>
-          <p>넓은 실내, 다인승 패밀리카</p>
-        </div>
-        <div class="car-card" data-type="ev suv" tabindex="0" role="button">
-          <div class="car-img">사진 자리</div>
-          <h3>EV3</h3>
-          <p>부담 없는 소형 전기 SUV</p>
-        </div>
-      </div>
-    </div>
-  </section>
+    <main class="content">
+      <noscript><p>이 페이지는 자바스크립트를 켜야 보여요.</p></noscript>
+    </main>
 
-  <!-- 서비스 -->
-  <section id="service" class="section">
-    <div class="container">
-      <h2 class="section-title">이런 걸 도와드려요</h2>
-      <!-- 누르면 자세한 설명이 펼쳐짐 -->
-      <ul class="service-list reveal">
-        <li>
-          <button class="service-q"><strong>신차 견적·상담</strong> 원하는 차종·옵션별 견적 안내<span class="arrow">＋</span></button>
-          <div class="service-a"><p>차종, 트림, 옵션, 색상까지 하나씩 비교하면서 견적을 뽑아드려요. 진행 중인 프로모션도 같이 안내해 드립니다.</p></div>
-        </li>
-        <li>
-          <button class="service-q"><strong>시승 예약</strong> 직접 타보고 결정하세요<span class="arrow">＋</span></button>
-          <div class="service-a"><p>원하는 날짜와 차종을 전화로 알려주시면 시승 일정을 잡아드려요. 시승 가능한 차종은 시기마다 달라서 미리 확인해 드립니다.</p></div>
-        </li>
-        <li>
-          <button class="service-q"><strong>할부·리스 안내</strong> 조건 비교해서 설명해 드립니다<span class="arrow">＋</span></button>
-          <div class="service-a"><p>할부, 리스, 장기렌트의 차이와 월 납입금을 한눈에 비교해 드려요. 내 상황에 맞는 방법을 같이 골라봐요.</p></div>
-        </li>
-        <li>
-          <button class="service-q"><strong>중고차 보상</strong> 타던 차 처리까지 한 번에<span class="arrow">＋</span></button>
-          <div class="service-a"><p>새 차 출고에 맞춰 타던 차 매각까지 함께 도와드려요. 차를 두 번 오가며 처리할 필요가 없어요.</p></div>
-        </li>
-      </ul>
-    </div>
-  </section>
-
-  <!-- 연락처·위치 -->
-  <section id="contact" class="section section-dark">
-    <div class="container contact-grid">
-      <div>
-        <h2 class="section-title light">찾아오시는 길</h2>
-        <table class="info-table">
-          <tr><th>주소</th><td><span class="address">경기도 수원시 팔달구 효원로 303, 삼호타워 102호 (인계동)</span></td></tr>
-          <tr><th>전화</th><td><a href="tel:031-233-1122">031-233-1122</a></td></tr>
-          <tr><th>영업시간</th><td>방문 전 전화로 문의해 주세요</td></tr>
-          <tr><th>휴무</th><td>연중무휴</td></tr>
-        </table>
-        <div class="contact-actions">
-          <button class="action-btn copy-btn" data-copy="경기도 수원시 팔달구 효원로 303 삼호타워 102호">📋 주소 복사</button>
-          <a class="action-btn" href="tel:031-233-1122">📞 전화 걸기</a>
-        </div>
-      </div>
-      <div class="map-wrap reveal">
-        <!-- 구글 지도 (자바스크립트 없이도 항상 보임, 화면 가까이 오면 불러옴) -->
-        <div class="map-box loaded">
-          <iframe
-            src="https://maps.google.com/maps?q=%EA%B2%BD%EA%B8%B0%EB%8F%84%20%EC%88%98%EC%9B%90%EC%8B%9C%20%ED%8C%94%EB%8B%AC%EA%B5%AC%20%ED%9A%A8%EC%9B%90%EB%A1%9C%20303&amp;hl=ko&amp;z=17&amp;output=embed"
-            title="영광제일대리점 위치 지도" loading="lazy"
-            referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
-        </div>
-        <div class="map-links">
-          <a href="https://map.naver.com/p/search/%EC%88%98%EC%9B%90%EC%8B%9C%20%ED%8C%94%EB%8B%AC%EA%B5%AC%20%ED%9A%A8%EC%9B%90%EB%A1%9C%20303" target="_blank" rel="noopener">네이버 지도로 보기</a>
-          <a href="https://map.kakao.com/?q=%EC%88%98%EC%9B%90%EC%8B%9C%20%ED%8C%94%EB%8B%AC%EA%B5%AC%20%ED%9A%A8%EC%9B%90%EB%A1%9C%20303" target="_blank" rel="noopener">카카오맵으로 보기</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <footer class="footer">
-    <p>© <span class="year">2026</span> KIA 영광제일대리점. All rights reserved. <a href="login.html" class="footer-admin">관리자</a></p>
-  </footer>
-
-  <button class="top-btn" aria-label="맨 위로">↑</button>
-
-  <!-- 위쪽 진행 막대, 알림, 차량 상세 창 -->
-  <div class="progress-bar"></div>
-  <div class="toast" role="status"></div>
-  <div class="modal" hidden>
-    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-      <button class="modal-close" aria-label="닫기">✕</button>
-      <div class="car-img modal-img">사진 자리</div>
-      <h3 id="modal-title"></h3>
-      <p class="modal-type"></p>
-      <ul class="modal-points"></ul>
-      <a href="tel:031-233-1122" class="btn modal-call">📞 이 차 상담 받기</a>
-    </div>
+    <footer class="app-footer">© <span class="year">2026</span> 영광제일대리점 · 업무 프로그램 시연용 페이지</footer>
   </div>
 
-  <script src="script.js?v=5"></script>
+  <div class="overlay"></div>
 
+  <script src="app.js?v=1"></script>
 </body>
 </html>
