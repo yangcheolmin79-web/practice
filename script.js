@@ -90,9 +90,11 @@ filterBtns.forEach(btn => {
 });
 
 // ===== 7. 지금 영업 중인지 자동 표시 =====
-// 영업시간: 평일 09~18시, 토요일 09~15시, 일요일 휴무 (공휴일은 반영 안 됨)
+// ※ 지금은 꺼둔 상태: 실제 영업시간을 확인하면 아래 숫자를 고치고,
+//    index.html '찾아오시는 길' 제목 밑에 <p class="open-status"></p> 를 다시 넣으면 켜짐
 function updateOpenStatus() {
   const el = document.querySelector('.open-status');
+  if (!el) return;   // 표시할 자리가 없으면 아무것도 안 함
   const now = new Date();
   const day = now.getDay();               // 0=일, 6=토
   const time = now.getHours() + now.getMinutes() / 60;
