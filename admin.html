@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>관리자 페이지 | KIA 영광제일대리점</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="admin-body admin-page">
+
+  <header class="header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo">KIA <span>관리자</span></a>
+      <button class="logout-btn">로그아웃</button>
+    </div>
+  </header>
+
+  <!-- 로그인 확인이 끝나기 전까지는 내용을 숨김 -->
+  <main class="container admin-main" hidden>
+    <h1>관리자 페이지</h1>
+    <p class="admin-hello">로그인됐어요. 앞으로 관리 기능을 여기에 붙이면 돼요.</p>
+
+    <div class="admin-grid">
+      <div class="admin-card"><h3>📋 상담 문의</h3><p>준비 중</p></div>
+      <div class="admin-card"><h3>🚗 차량 정보 수정</h3><p>준비 중</p></div>
+      <div class="admin-card"><h3>📢 공지 올리기</h3><p>준비 중</p></div>
+    </div>
+  </main>
+
+  <script src="admin.js"></script>
+</body>
+</html>

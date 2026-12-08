@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>관리자 로그인 | KIA 영광제일대리점</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="admin-body">
+
+  <main class="login-box">
+    <a href="index.html" class="logo login-logo">KIA <span>영광제일대리점</span></a>
+    <h1>관리자 로그인</h1>
+
+    <form id="login-form">
+      <label for="admin-id">아이디</label>
+      <input type="text" id="admin-id" autocomplete="username" required>
+
+      <label for="admin-pw">비밀번호</label>
+      <div class="pw-wrap">
+        <input type="password" id="admin-pw" autocomplete="current-password" required>
+        <button type="button" class="pw-toggle" aria-label="비밀번호 보기">보기</button>
+      </div>
+
+      <p class="login-error" role="alert"></p>
+
+      <button type="submit" class="btn login-btn">로그인</button>
+    </form>
+
+    <a href="index.html" class="back-link">← 홈페이지로 돌아가기</a>
+  </main>
+
+  <script src="admin.js"></script>
+</body>
+</html>
