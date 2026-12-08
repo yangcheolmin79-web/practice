@@ -4,28 +4,23 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>영광제일 업무 프로그램 시연</title>
-  <link rel="stylesheet" href="app.css?v=1">
+  <link rel="stylesheet" href="app.css?v=3">
 </head>
 <body>
 
-  <!-- 왼쪽 메뉴 -->
+  <!-- 왼쪽 메뉴 (메뉴 목록은 js 파일들이 자동으로 채움) -->
   <aside class="sidebar">
     <div class="brand">
       <span class="brand-kia">KIA</span>
       <span class="brand-name">영광제일<br><small>업무 프로그램 시연</small></span>
     </div>
-
-    <nav class="menu" aria-label="프로그램 메뉴">
-      <!-- 메뉴는 app.js 의 programs 목록으로 자동으로 만들어짐 -->
-    </nav>
-
+    <nav class="menu" aria-label="프로그램 메뉴"></nav>
     <div class="sidebar-bottom">
       <a href="dealer.html">🏢 대리점 소개 페이지</a>
       <a href="login.html">🔒 관리자 로그인</a>
     </div>
   </aside>
 
-  <!-- 오른쪽 본문 -->
   <div class="main">
     <header class="topbar">
       <button class="menu-toggle" aria-label="메뉴 열기">☰</button>
@@ -40,11 +35,23 @@
       <noscript><p>이 페이지는 자바스크립트를 켜야 보여요.</p></noscript>
     </main>
 
-    <footer class="app-footer">© <span class="year">2026</span> 영광제일대리점 · 업무 프로그램 시연용 페이지</footer>
+    <footer class="app-footer">© <span class="year">2026</span> 영광제일대리점 · 업무 프로그램 시연용 페이지 · 데이터는 이 브라우저에만 저장돼요</footer>
   </div>
 
   <div class="overlay"></div>
 
-  <script src="app.js?v=2"></script>
+  <!-- 공통 기능 → 각 프로그램(메뉴 순서) → 화면 전환 순서로 불러옴 -->
+  <script src="js/core.js?v=3"></script>
+  <script src="js/dashboard.js?v=3"></script>
+  <script src="js/customers.js?v=3"></script>
+  <script src="js/pipeline.js?v=3"></script>
+  <script src="js/quote.js?v=3"></script>
+  <script src="js/stock.js?v=3"></script>
+  <script src="js/schedule.js?v=3"></script>
+  <script src="js/sales.js?v=3"></script>
+  <script src="js/automation.js?v=3"></script>
+  <script src="js/notice.js?v=3"></script>
+  <script src="js/settings.js?v=3"></script>
+  <script src="js/app.js?v=3"></script>
 </body>
 </html>
