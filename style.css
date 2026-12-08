@@ -211,4 +211,15 @@ a { text-decoration: none; color: inherit; }
   padding: 5px 14px; font-size: 14px; opacity: 1;
 }
 .nav a.nav-login:hover { background: #ea0029; border-color: #ea0029; color: #fff; }
+
+/* 좁은 화면(휴대폰)에서는 메뉴가 ☰ 안에 숨으니까, 로그인 버튼만 따로 밖에 보여줌 */
+.mobile-login {
+  display: none; margin-left: auto; margin-right: 12px;
+  border: 1px solid rgba(255,255,255,.5); border-radius: 20px;
+  padding: 5px 14px; font-size: 14px;
+}
+@media (max-width: 768px) {
+  .mobile-login { display: inline-block; }
+  .nav a.nav-login { display: none; }
+}
 @media (max-width: 768px) { .admin-grid { grid-template-columns: 1fr; } }
