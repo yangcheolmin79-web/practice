@@ -308,3 +308,10 @@ a { text-decoration: none; color: inherit; }
   *, *::before, *::after { transition: none !important; animation: none !important; }
   html { scroll-behavior: auto; }
 }
+
+/* 메인 배너 테두리 버튼 */
+.btn-line {
+  background: none; border: 1px solid rgba(255,255,255,.6); margin-left: 10px;
+}
+.btn-line:hover { background: #fff; color: #05141f; }
+@media (max-width: 768px) { .btn-line { margin: 12px 0 0; } }
