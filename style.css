@@ -1,0 +1,168 @@
+/* 기본 설정 */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+  color: #222;
+  line-height: 1.6;
+}
+a { text-decoration: none; color: inherit; }
+.container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+
+/* 상단 메뉴 */
+.header {
+  position: sticky; top: 0; z-index: 10;
+  background: #05141f;
+  color: #fff;
+}
+.header-inner {
+  display: flex; justify-content: space-between; align-items: center;
+  height: 64px;
+}
+.logo { font-size: 22px; font-weight: 800; letter-spacing: 2px; }
+.logo span { font-size: 15px; font-weight: 400; letter-spacing: 0; margin-left: 6px; }
+.nav a { margin-left: 24px; font-size: 15px; opacity: .85; }
+.nav a:hover { opacity: 1; color: #ea0029; }
+
+/* 메인 배너 */
+.hero {
+  background: linear-gradient(135deg, #05141f 0%, #1c3a52 100%);
+  color: #fff;
+  padding: 120px 0;
+}
+.hero-sub { font-size: 18px; color: #ff4d6a; margin-bottom: 10px; }
+.hero h1 { font-size: 42px; line-height: 1.3; margin-bottom: 20px; }
+.hero-desc { font-size: 17px; opacity: .85; margin-bottom: 36px; }
+.btn {
+  display: inline-block;
+  background: #ea0029; color: #fff;
+  padding: 14px 34px; border-radius: 30px;
+  font-weight: 700;
+}
+.btn:hover { background: #c20022; }
+
+/* 공통 섹션 */
+.section { padding: 80px 0; }
+.section-gray { background: #f4f5f7; }
+.section-dark { background: #05141f; color: #fff; }
+.section-title { font-size: 30px; text-align: center; margin-bottom: 48px; }
+.section-title.light { text-align: left; margin-bottom: 28px; }
+
+/* 대리점 소개 */
+.about-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.about-card {
+  text-align: center; padding: 40px 24px;
+  border: 1px solid #e3e5e8; border-radius: 12px;
+}
+.about-card .icon { font-size: 40px; margin-bottom: 14px; }
+.about-card h3 { margin-bottom: 10px; }
+.about-card p { color: #666; font-size: 15px; }
+
+/* 추천 차량 */
+.car-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+.car-card {
+  background: #fff; border-radius: 12px; overflow: hidden;
+  box-shadow: 0 2px 10px rgba(0,0,0,.06);
+  padding-bottom: 20px; text-align: center;
+  transition: transform .2s;
+}
+.car-card:hover { transform: translateY(-6px); }
+.car-img {
+  height: 150px; background: #dde1e6; color: #888;
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: 16px;
+}
+.car-card h3 { margin-bottom: 6px; }
+.car-card p { color: #666; font-size: 14px; padding: 0 12px; }
+
+/* 서비스 */
+.service-list {
+  list-style: none; max-width: 700px; margin: 0 auto;
+}
+.service-list li {
+  padding: 18px 22px; border-left: 4px solid #ea0029;
+  background: #f9f9fa; margin-bottom: 14px; border-radius: 4px;
+}
+.service-list strong { display: inline-block; width: 140px; }
+
+/* 연락처 */
+.contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
+.info-table { width: 100%; border-collapse: collapse; }
+.info-table th, .info-table td {
+  text-align: left; padding: 12px 0;
+  border-bottom: 1px solid rgba(255,255,255,.15);
+}
+.info-table th { width: 90px; color: #ff4d6a; font-weight: 600; }
+.map-box {
+  height: 260px; border-radius: 12px;
+  background: #1c3a52; color: #9fb3c4;
+  display: flex; align-items: center; justify-content: center;
+}
+
+/* 하단 */
+.footer {
+  background: #000; color: #888;
+  text-align: center; padding: 24px; font-size: 13px;
+}
+
+/* ===== 자바스크립트로 움직이는 부분 ===== */
+
+/* 상단 메뉴: 스크롤 시 그림자, 현재 메뉴 강조 */
+.header { transition: box-shadow .3s; }
+.header.scrolled { box-shadow: 0 4px 16px rgba(0,0,0,.35); }
+.nav a.active { opacity: 1; color: #ea0029; font-weight: 700; }
+.menu-btn {
+  display: none; background: none; border: none;
+  color: #fff; font-size: 26px; cursor: pointer;
+}
+
+/* 타자 효과 커서 깜빡임 */
+.cursor { color: #ea0029; animation: blink 1s infinite; margin-left: 2px; }
+@keyframes blink { 50% { opacity: 0; } }
+
+/* 서서히 나타나기 */
+/* 자바스크립트가 켜져 있을 때만 숨겼다가 보여줌 (꺼져 있으면 그냥 다 보임) */
+.js .reveal { opacity: 0; transform: translateY(40px); transition: opacity .8s, transform .8s; }
+.js .reveal.visible { opacity: 1; transform: none; }
+
+/* 차량 필터 버튼 */
+.filter { text-align: center; margin: -24px 0 32px; }
+.filter-btn {
+  border: 1px solid #ccc; background: #fff; color: #333;
+  padding: 8px 20px; margin: 0 4px; border-radius: 20px;
+  font-size: 14px; cursor: pointer; transition: all .2s;
+}
+.filter-btn:hover { border-color: #ea0029; color: #ea0029; }
+.filter-btn.active { background: #ea0029; border-color: #ea0029; color: #fff; }
+.car-card.hide { display: none; }
+
+/* 영업 중 표시 */
+.open-status { margin: -12px 0 20px; font-weight: 700; color: #9fb3c4; }
+.open-status.open { color: #3ddc84; }
+
+/* 맨 위로 버튼 */
+.top-btn {
+  position: fixed; right: 24px; bottom: 24px;
+  width: 48px; height: 48px; border-radius: 50%;
+  border: none; background: #ea0029; color: #fff;
+  font-size: 22px; cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0,0,0,.25);
+  opacity: 0; pointer-events: none; transition: opacity .3s;
+}
+.top-btn.show { opacity: 1; pointer-events: auto; }
+
+/* 모바일 화면 */
+@media (max-width: 768px) {
+  .menu-btn { display: block; }
+  .nav {
+    display: none; position: absolute; top: 64px; left: 0; right: 0;
+    background: #05141f; flex-direction: column; padding: 10px 0;
+  }
+  .nav.open { display: flex; }
+  .nav a { margin: 0; padding: 12px 20px; }
+  .hero { padding: 80px 0; }
+  .hero h1 { font-size: 30px; }
+  .about-grid, .contact-grid { grid-template-columns: 1fr; }
+  .car-grid { grid-template-columns: repeat(2, 1fr); }
+  .service-list strong { display: block; width: auto; }
+}
