@@ -223,3 +223,88 @@ a { text-decoration: none; color: inherit; }
   .nav a.nav-login { display: none; }
 }
 @media (max-width: 768px) { .admin-grid { grid-template-columns: 1fr; } }
+
+/* ===== 추가 기능 (진행 막대, 차량 상세 창, 서비스 펼치기, 지도, 알림) ===== */
+
+/* 위쪽 진행 막대 */
+.progress-bar {
+  position: fixed; top: 0; left: 0; height: 3px; width: 0;
+  background: #ea0029; z-index: 100;
+}
+
+/* 차량 카드: 누를 수 있다는 표시 */
+.car-card { cursor: pointer; position: relative; }
+.car-card::after {
+  content: '자세히 보기 →'; display: block; margin-top: 12px;
+  font-size: 13px; color: #ea0029; font-weight: 600;
+}
+.car-card:focus-visible { outline: 3px solid #ea0029; outline-offset: 3px; }
+
+/* 차량 상세 창 */
+.modal {
+  position: fixed; inset: 0; z-index: 200;
+  background: rgba(5,20,31,.6);
+  display: flex; align-items: center; justify-content: center; padding: 20px;
+  opacity: 0; transition: opacity .2s;
+}
+.modal.open { opacity: 1; }
+.modal[hidden] { display: none; }
+.modal-box {
+  position: relative; background: #fff; border-radius: 14px;
+  width: 100%; max-width: 420px; padding: 28px; text-align: center;
+  transform: translateY(12px); transition: transform .2s;
+}
+.modal.open .modal-box { transform: none; }
+.modal-close {
+  position: absolute; top: 12px; right: 14px;
+  border: none; background: none; font-size: 20px; cursor: pointer; color: #666;
+}
+.modal-img { border-radius: 10px; }
+.modal-box h3 { font-size: 24px; }
+.modal-type { color: #ea0029; font-weight: 600; margin-bottom: 14px; }
+.modal-points { text-align: left; margin: 0 0 22px 20px; color: #444; }
+.modal-points li { margin-bottom: 6px; }
+.modal-call { display: block; }
+
+/* 서비스: 누르면 펼쳐짐 */
+.service-list li { padding: 0; }
+.service-q {
+  width: 100%; text-align: left; background: none; border: none;
+  padding: 18px 22px; font: inherit; color: inherit; cursor: pointer;
+  display: flex; align-items: center;
+}
+.service-q .arrow { margin-left: auto; color: #ea0029; font-size: 18px; transition: transform .25s; }
+.service-list li.open .arrow { transform: rotate(45deg); }
+.service-a { max-height: 0; overflow: hidden; transition: max-height .3s ease; }
+.service-a p { padding: 0 22px 18px; color: #555; font-size: 15px; }
+
+/* 주소 복사·전화 버튼 */
+.contact-actions { display: flex; gap: 10px; margin-top: 22px; flex-wrap: wrap; }
+.action-btn {
+  border: 1px solid rgba(255,255,255,.4); background: none; color: #fff;
+  padding: 9px 18px; border-radius: 20px; font-size: 14px; cursor: pointer;
+}
+.action-btn:hover { background: #ea0029; border-color: #ea0029; }
+
+/* 지도 */
+.map-box { position: relative; height: 320px; overflow: hidden; }
+.map-box iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.map-box.loaded .map-loading { display: none; }
+.map-links { display: flex; gap: 16px; margin-top: 12px; font-size: 14px; }
+.map-links a { color: #9fb3c4; text-decoration: underline; }
+.map-links a:hover { color: #fff; }
+
+/* 아래쪽 작은 알림 */
+.toast {
+  position: fixed; left: 50%; bottom: 30px; z-index: 300;
+  transform: translate(-50%, 20px);
+  background: #222; color: #fff; padding: 12px 22px; border-radius: 24px;
+  font-size: 14px; opacity: 0; pointer-events: none; transition: all .25s;
+}
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+/* "움직임 줄이기" 설정한 사람은 애니메이션 끔 */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+  html { scroll-behavior: auto; }
+}

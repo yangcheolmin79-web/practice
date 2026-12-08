@@ -69,22 +69,22 @@
         <button class="filter-btn" data-type="ev">전기차</button>
       </div>
       <div class="car-grid reveal">
-        <div class="car-card" data-type="suv">
+        <div class="car-card" data-type="suv" tabindex="0" role="button">
           <div class="car-img">사진 자리</div>
           <h3>쏘렌토</h3>
           <p>가족을 위한 넉넉한 중형 SUV</p>
         </div>
-        <div class="car-card" data-type="suv">
+        <div class="car-card" data-type="suv" tabindex="0" role="button">
           <div class="car-img">사진 자리</div>
           <h3>스포티지</h3>
           <p>도심과 여행 모두 OK, 인기 SUV</p>
         </div>
-        <div class="car-card" data-type="rv">
+        <div class="car-card" data-type="rv" tabindex="0" role="button">
           <div class="car-img">사진 자리</div>
           <h3>카니발</h3>
           <p>넓은 실내, 다인승 패밀리카</p>
         </div>
-        <div class="car-card" data-type="ev suv">
+        <div class="car-card" data-type="ev suv" tabindex="0" role="button">
           <div class="car-img">사진 자리</div>
           <h3>EV3</h3>
           <p>부담 없는 소형 전기 SUV</p>
@@ -97,11 +97,24 @@
   <section id="service" class="section">
     <div class="container">
       <h2 class="section-title">이런 걸 도와드려요</h2>
+      <!-- 누르면 자세한 설명이 펼쳐짐 -->
       <ul class="service-list reveal">
-        <li><strong>신차 견적·상담</strong> 원하는 차종·옵션별 견적 안내</li>
-        <li><strong>시승 예약</strong> 직접 타보고 결정하세요</li>
-        <li><strong>할부·리스 안내</strong> 조건 비교해서 설명해 드립니다</li>
-        <li><strong>중고차 보상</strong> 타던 차 처리까지 한 번에</li>
+        <li>
+          <button class="service-q"><strong>신차 견적·상담</strong> 원하는 차종·옵션별 견적 안내<span class="arrow">＋</span></button>
+          <div class="service-a"><p>차종, 트림, 옵션, 색상까지 하나씩 비교하면서 견적을 뽑아드려요. 진행 중인 프로모션도 같이 안내해 드립니다.</p></div>
+        </li>
+        <li>
+          <button class="service-q"><strong>시승 예약</strong> 직접 타보고 결정하세요<span class="arrow">＋</span></button>
+          <div class="service-a"><p>원하는 날짜와 차종을 전화로 알려주시면 시승 일정을 잡아드려요. 시승 가능한 차종은 시기마다 달라서 미리 확인해 드립니다.</p></div>
+        </li>
+        <li>
+          <button class="service-q"><strong>할부·리스 안내</strong> 조건 비교해서 설명해 드립니다<span class="arrow">＋</span></button>
+          <div class="service-a"><p>할부, 리스, 장기렌트의 차이와 월 납입금을 한눈에 비교해 드려요. 내 상황에 맞는 방법을 같이 골라봐요.</p></div>
+        </li>
+        <li>
+          <button class="service-q"><strong>중고차 보상</strong> 타던 차 처리까지 한 번에<span class="arrow">＋</span></button>
+          <div class="service-a"><p>새 차 출고에 맞춰 타던 차 매각까지 함께 도와드려요. 차를 두 번 오가며 처리할 필요가 없어요.</p></div>
+        </li>
       </ul>
     </div>
   </section>
@@ -110,22 +123,50 @@
   <section id="contact" class="section section-dark">
     <div class="container contact-grid">
       <div>
-        <h2 class="section-title light">찾아오시는 길</h2>        <table class="info-table">
-          <tr><th>주소</th><td>경기도 수원시 팔달구 효원로 303, 삼호타워 102호 (인계동)</td></tr>
+        <h2 class="section-title light">찾아오시는 길</h2>
+        <table class="info-table">
+          <tr><th>주소</th><td><span class="address">경기도 수원시 팔달구 효원로 303, 삼호타워 102호 (인계동)</span></td></tr>
           <tr><th>전화</th><td><a href="tel:031-233-1122">031-233-1122</a></td></tr>
           <tr><th>영업시간</th><td>방문 전 전화로 문의해 주세요</td></tr>
           <tr><th>휴무</th><td>연중무휴</td></tr>
         </table>
+        <div class="contact-actions">
+          <button class="action-btn copy-btn" data-copy="경기도 수원시 팔달구 효원로 303 삼호타워 102호">📋 주소 복사</button>
+          <a class="action-btn" href="tel:031-233-1122">📞 전화 걸기</a>
+        </div>
       </div>
-      <div class="map-box">지도 자리</div>
+      <div class="map-wrap reveal">
+        <!-- 지도는 화면에 보일 때 불러옴 (처음 페이지가 빨리 열리게) -->
+        <div class="map-box" data-map-src="https://maps.google.com/maps?q=%EA%B2%BD%EA%B8%B0%EB%8F%84%20%EC%88%98%EC%9B%90%EC%8B%9C%20%ED%8C%94%EB%8B%AC%EA%B5%AC%20%ED%9A%A8%EC%9B%90%EB%A1%9C%20303&amp;hl=ko&amp;z=17&amp;output=embed">
+          <span class="map-loading">지도를 불러오는 중...</span>
+        </div>
+        <div class="map-links">
+          <a href="https://map.naver.com/p/search/%EC%88%98%EC%9B%90%EC%8B%9C%20%ED%8C%94%EB%8B%AC%EA%B5%AC%20%ED%9A%A8%EC%9B%90%EB%A1%9C%20303" target="_blank" rel="noopener">네이버 지도로 보기</a>
+          <a href="https://map.kakao.com/?q=%EC%88%98%EC%9B%90%EC%8B%9C%20%ED%8C%94%EB%8B%AC%EA%B5%AC%20%ED%9A%A8%EC%9B%90%EB%A1%9C%20303" target="_blank" rel="noopener">카카오맵으로 보기</a>
+        </div>
+      </div>
     </div>
   </section>
 
   <footer class="footer">
-    <p>© 2026 KIA 영광제일대리점. All rights reserved. <a href="login.html" class="footer-admin">관리자</a></p>
+    <p>© <span class="year">2026</span> KIA 영광제일대리점. All rights reserved. <a href="login.html" class="footer-admin">관리자</a></p>
   </footer>
 
   <button class="top-btn" aria-label="맨 위로">↑</button>
+
+  <!-- 위쪽 진행 막대, 알림, 차량 상세 창 -->
+  <div class="progress-bar"></div>
+  <div class="toast" role="status"></div>
+  <div class="modal" hidden>
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <button class="modal-close" aria-label="닫기">✕</button>
+      <div class="car-img modal-img">사진 자리</div>
+      <h3 id="modal-title"></h3>
+      <p class="modal-type"></p>
+      <ul class="modal-points"></ul>
+      <a href="tel:031-233-1122" class="btn modal-call">📞 이 차 상담 받기</a>
+    </div>
+  </div>
 
   <script src="script.js"></script>
 
