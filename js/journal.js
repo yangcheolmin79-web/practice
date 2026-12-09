@@ -4,7 +4,7 @@
 //  ※ 예시 이름·번호는 전부 가짜
 
 // 👇 Render 배포 후 서버 주소를 여기에 넣기. 예) 'https://journal-api-xxxx.onrender.com'
-const JOURNAL_API = '';
+const JOURNAL_API = 'https://practice-api-6ozq.onrender.com';
 
 // 서버와 주고받는 도우미
 const JApi = {
