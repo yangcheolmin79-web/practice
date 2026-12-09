@@ -1,6 +1,30 @@
 // ===== 📒 영업일지: 하루하루 영업 활동(상담·시승·신규방문 등) 기록 =====
-//  ※ 데이터는 이 브라우저(localStorage)에만 저장됨. 서버·DB 없음
+//  ※ JOURNAL_API 가 비어 있으면 → 이 브라우저(localStorage)에만 저장 (예시 데이터)
+//  ※ JOURNAL_API 에 Render 서버 주소를 넣으면 → 서버(Supabase DB)에 저장
 //  ※ 예시 이름·번호는 전부 가짜
+
+// 👇 Render 배포 후 서버 주소를 여기에 넣기. 예) 'https://journal-api-xxxx.onrender.com'
+const JOURNAL_API = '';
+
+// 서버와 주고받는 도우미
+const JApi = {
+  on: !!JOURNAL_API,
+  pwKey: 'yg-journal-pw',   // 입력한 비밀번호를 이 브라우저에 기억
+  async call(method, path, body) {
+    const res = await fetch(JOURNAL_API.replace(/\/$/, '') + path, {
+      method,
+      headers: { 'Content-Type': 'application/json', 'X-App-Password': localStorage.getItem(JApi.pwKey) || '' },
+      body: body ? JSON.stringify(body) : undefined,
+    });
+    if (res.status === 401) { const e = new Error('비밀번호가 틀렸어요'); e.auth = true; throw e; }
+    if (!res.ok) {
+      let msg = `서버 오류 (${res.status})`;
+      try { const j = await res.json(); if (typeof j.detail === 'string') msg = j.detail; else if (j.detail) msg = '입력값을 확인해 주세요'; } catch {}
+      throw new Error(msg);
+    }
+    return res.status === 204 ? null : res.json();
+  },
+};
 
 const J_TYPES = ['신규방문', '상담', '전화상담', '시승', '견적', '계약', '출고', '사후관리'];
 const J_CUST = ['신규고객', '기존고객', '소개고객', '법인고객'];
@@ -46,14 +70,68 @@ App.programs.push({
     return ['0000-00-00', '9999-99-99'];
   },
 
-  render(el) {
+  // ----- 서버 모드: 불러온 기록을 잠깐 들고 있는 곳 -----
+  cache: null, loading: false, error: '',
+
+  // 지금 쓰는 기록 목록 (서버 모드면 서버에서 받은 것, 아니면 브라우저 저장분)
+  rows() {
+    if (JApi.on) return this.cache || [];
     const S = Store.data;
     if (!Array.isArray(S.journal)) { S.journal = journalSeed(); Store.save(); }
+    return S.journal;
+  },
+
+  async load() {
+    this.loading = true; this.error = '';
+    try { this.cache = await JApi.call('GET', '/journal'); }
+    catch (e) {
+      this.error = e.auth ? 'auth' : (e.message === 'Failed to fetch' ? '서버에 연결이 안 돼요. 인터넷 연결이나 서버 주소를 확인해 주세요' : e.message);
+    }
+    this.loading = false;
+    if (location.hash === '#journal') App.refresh();
+  },
+
+  askPassword() {
+    openForm({
+      title: '영업일지 비밀번호',
+      fields: [{ name: 'pw', label: '비밀번호 (이 브라우저에 기억돼요)', type: 'password', required: true, full: true }],
+      submitText: '확인',
+      onSubmit: v => { localStorage.setItem(JApi.pwKey, v.pw); this.cache = null; this.error = ''; App.refresh(); },
+    });
+  },
+
+  // 서버 모드에서 불러오기 전·실패했을 때 보여줄 화면. 보여줬으면 true
+  serverGate(el) {
+    if (!JApi.on || this.cache) return false;
+    const head = pageHead('📒', '영업일지', '상담·시승·신규방문 등 하루 영업 활동을 기록하고 모아 봐요');
+    if (this.error === 'auth' || (!this.error && !localStorage.getItem(JApi.pwKey))) {
+      el.innerHTML = `${head}<section class="panel"><p class="empty big">🔒 영업일지는 비밀번호가 필요해요<br><br>
+        <button class="btn primary" data-pw>비밀번호 입력</button></p>
+        ${this.error === 'auth' ? '<p class="empty" style="color:#c4002a">비밀번호가 틀렸어요. 다시 입력해 주세요</p>' : ''}</section>`;
+      el.querySelector('[data-pw]').addEventListener('click', () => this.askPassword());
+      if (!el.dataset.pwAsked) { el.dataset.pwAsked = '1'; this.askPassword(); }
+      return true;
+    }
+    if (this.error) {
+      el.innerHTML = `${head}<section class="panel"><p class="empty big">⚠️ ${esc(this.error)}<br><br>
+        <button class="btn primary" data-retry>다시 시도</button></p></section>`;
+      el.querySelector('[data-retry]').addEventListener('click', () => { this.error = ''; App.refresh(); });
+      return true;
+    }
+    if (!this.loading) this.load();
+    el.innerHTML = `${head}<section class="panel"><p class="empty big">⏳ 서버에서 불러오는 중이에요…<br>
+      <span class="small muted">서버가 쉬고 있었다면 처음 한 번은 30초~1분 걸릴 수 있어요</span></p></section>`;
+    return true;
+  },
+
+  render(el) {
+    if (this.serverGate(el)) return;
+    const all = this.rows();
     const st = this.state;
     const [from, to] = this.range();
 
     // 기간 안 기록 (통계용) → 그 안에서 구분·결과·검색 걸러냄 (목록용)
-    const inPeriod = S.journal.filter(j => j.date >= from && j.date <= to);
+    const inPeriod = all.filter(j => j.date >= from && j.date <= to);
     const list = inPeriod.filter(j => {
       const hay = `${j.target} ${j.phone} ${j.car} ${j.testCar} ${j.content} ${j.nextAction}`.toLowerCase();
       return (st.type === '전체' || j.type === st.type)
@@ -62,7 +140,7 @@ App.programs.push({
     }).sort((a, b) => (b.date + b.time).localeCompare(a.date + a.time));
 
     const count = t => inPeriod.filter(j => j.type === t).length;
-    const followUps = S.journal
+    const followUps = all
       .filter(j => j.nextDate && j.result !== '실패' && j.result !== '계약' && D.diff(j.nextDate) <= 2)
       .sort((a, b) => a.nextDate.localeCompare(b.nextDate));
 
@@ -78,7 +156,10 @@ App.programs.push({
          <button class="btn ghost" data-print>🖨 인쇄</button>
          <button class="btn primary" data-add>＋ 일지 쓰기</button>`)}
 
-      <div class="notice-bar">🔒 시연용이에요. 기록은 <strong>지금 쓰는 브라우저에만</strong> 저장돼요(서버로 안 감). 실제 고객 정보는 넣지 마세요.</div>
+      ${JApi.on
+        ? `<div class="notice-bar">☁️ 기록은 <strong>서버(DB)</strong>에 저장돼요. 다른 컴퓨터·폰에서도 같은 비밀번호로 볼 수 있어요.
+            <button class="link" data-reload>새로고침</button> · <button class="link" data-logout>이 브라우저에서 비밀번호 지우기</button></div>`
+        : '<div class="notice-bar">🔒 시연용이에요. 기록은 <strong>지금 쓰는 브라우저에만</strong> 저장돼요(서버로 안 감). 실제 고객 정보는 넣지 마세요.</div>'}
 
       <section class="stat-grid j-stats">
         ${stat('🗂', `${periodName} 전체 활동`, inPeriod.length, '건')}
@@ -171,11 +252,38 @@ App.programs.push({
     el.querySelector('[data-add]').addEventListener('click', () => this.edit());
     el.querySelector('[data-print]').addEventListener('click', () => window.print());
     el.querySelector('[data-csv]').addEventListener('click', () => this.download(list, periodName));
+    el.querySelector('[data-reload]')?.addEventListener('click', () => { this.cache = null; App.refresh(); });
+    el.querySelector('[data-logout]')?.addEventListener('click', () => {
+      localStorage.removeItem(JApi.pwKey); this.cache = null; this.error = ''; delete el.dataset.pwAsked;
+      App.refresh(); toast('이 브라우저에서 비밀번호를 지웠어요');
+    });
   },
 
-  edit(id) {
+  // 서버 모드 저장/삭제 (실패하면 입력한 내용 그대로 창 다시 열기)
+  async serverSave(id, v) {
+    toast('저장 중…');
+    try {
+      const saved = await JApi.call(id ? 'PUT' : 'POST', id ? `/journal/${id}` : '/journal', v);
+      this.cache = id ? this.cache.map(x => x.id === id ? saved : x) : [saved, ...this.cache];
+      App.refresh(); toast(id ? '수정했어요' : '일지를 저장했어요');
+    } catch (e) {
+      toast(`저장 못 했어요: ${e.message}`);
+      if (e.auth) { this.error = 'auth'; this.cache = null; App.refresh(); }
+      else this.edit(id, v);
+    }
+  },
+  async serverDelete(id) {
+    try {
+      await JApi.call('DELETE', `/journal/${id}`);
+      this.cache = this.cache.filter(x => x.id !== id);
+      App.refresh(); toast('삭제했어요');
+    } catch (e) { toast(`삭제 못 했어요: ${e.message}`); }
+  },
+
+  edit(id, draft) {
     const S = Store.data;
-    const j = S.journal.find(x => x.id === id) || {
+    const found = this.rows().find(x => x.id === id);
+    const j = draft ? { ...found, ...draft } : found || {
       date: this.state.period === 'day' ? this.state.day : D.today(),
       time: new Date().toTimeString().slice(0, 5),
       type: '상담', cust: '신규고객', channel: '매장 방문', car: '쏘렌토', grade: '중 (3개월 안)', result: '진행중',
@@ -199,12 +307,14 @@ App.programs.push({
         { name: 'nextAction', label: '다음 할 일', value: j.nextAction, full: true, placeholder: '예) 견적서 문자로 보내기' },
       ],
       onSubmit: v => {
+        if (JApi.on) { this.serverSave(id, v); return; }
         if (id) Object.assign(j, v);
         else S.journal.push({ id: Store.newId(), ...v });
         Store.save(); App.refresh(); toast(id ? '수정했어요' : '일지를 저장했어요');
       },
       onDelete: id ? () => {
-        S.journal = S.journal.filter(x => x.id !== id); Store.save(); App.refresh(); toast('삭제했어요');
+        if (JApi.on) { this.serverDelete(id); return; }
+        S.journal =S.journal.filter(x => x.id !== id); Store.save(); App.refresh(); toast('삭제했어요');
       } : null,
     });
   },
