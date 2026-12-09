@@ -387,3 +387,38 @@ a.stat-card:hover { transform: translateY(-2px); border-color: #c5ccd5; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; }
 }
+
+/* ---------- 📒 영업일지 ---------- */
+.j-stats { grid-template-columns: repeat(5, 1fr); }
+.j-toolbar + .j-toolbar { margin-top: -4px; }
+.j-day { display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--muted); white-space: nowrap; }
+.j-day input { margin-left: 0; }
+.j-day-head { display: flex; align-items: baseline; gap: 10px; margin: 18px 0 6px; padding-bottom: 6px; border-bottom: 2px solid var(--navy); }
+.j-table tr.clickable { cursor: pointer; }
+.j-table td { vertical-align: top; }
+.j-table td .small { white-space: nowrap; }
+.j-table .memo { min-width: 160px; }
+.j-follow li.clickable { cursor: pointer; display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; }
+.j-follow li.clickable:hover { background: #f6f8fa; }
+.j-print-title { display: none; }
+.jt, .jr, .jg { display: inline-block; font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 10px; background: #eef1f4; color: var(--c-new); white-space: nowrap; }
+.jt-신규방문 { background: var(--red-soft); color: #c4002a; }
+.jt-상담, .jt-전화상담 { background: #e8f0ff; color: var(--c-talk); }
+.jt-시승 { background: #e6f6f8; color: #0f7f8c; }
+.jt-견적 { background: #fff4e0; color: var(--c-quote); }
+.jt-계약 { background: #e3f5ec; color: var(--c-deal); }
+.jt-출고, .jt-사후관리 { background: #f0eaff; color: var(--c-done); }
+.jr-계약 { background: #e3f5ec; color: var(--c-deal); }
+.jr-진행중 { background: #e8f0ff; color: var(--c-talk); }
+.jr-보류 { background: #fff4e0; color: var(--c-quote); }
+.jr-실패 { background: #eef1f4; color: var(--muted); }
+.jg { width: 26px; text-align: center; padding: 2px 0; }
+.jg-상 { background: var(--red-soft); color: #c4002a; }
+.jg-중 { background: #fff4e0; color: var(--c-quote); }
+@media (max-width: 1100px) { .j-stats { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 900px) { .j-stats { grid-template-columns: repeat(2, 1fr); } .j-day { width: 100%; } }
+@media print {
+  .j-stats, .j-follow, .j-follow ~ *, .panel:has(.j-follow), .j-toolbar, .notice-bar { display: none !important; }
+  .j-print-title { display: block; font-size: 18px; margin-bottom: 8px; }
+  .j-table { font-size: 11px; }
+}
